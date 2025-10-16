@@ -1,0 +1,7 @@
+# Ignore Visual Studio & build folders
+.vs/
+bin/
+obj/
+
+# Ignore logs
+*.log
