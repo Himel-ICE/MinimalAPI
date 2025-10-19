@@ -9,9 +9,9 @@ namespace MinimalAPI.Services
     public class BookServices : IBookService
     {
         private readonly AppDbContext _context;
-        private readonly ILogger _logger;
+        private readonly ILogger<BookServices> _logger;
 
-        public BookServices(AppDbContext context, ILogger logger)
+        public BookServices(AppDbContext context, ILogger<BookServices> logger)
         {
             _context = context;
             _logger = logger;

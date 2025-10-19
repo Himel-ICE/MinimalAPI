@@ -1,6 +1,6 @@
 ﻿namespace MinimalAPI.Contracts
 {
-    public class ErrorRequest
+    public class ErrorResponse
     {
         public string Title { get; set; }
         public int StatusCode { get; set; }

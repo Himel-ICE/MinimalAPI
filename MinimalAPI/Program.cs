@@ -1,10 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using MinimalAPI.Data;
+using MinimalAPI.Endpoints;
+using MinimalAPI.Extensions;
+using MinimalAPI.Interface;
+using MinimalAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
+builder.Services.AddScoped<IBookService, BookServices>();
+builder.AddApplicationServices();
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -25,8 +30,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseExceptionHandler();
+
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapGroup("/api/v1/")
+    .WithTags(" Book endpoint")
+    .MapBookEndPoint();
 
 app.Run();
